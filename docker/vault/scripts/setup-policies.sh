@@ -3,6 +3,8 @@
 # Creates least-privilege access policies for different application components
 
 set -e
+# Protect service-token files before creating them.
+umask 077
 
 # Colors for output
 RED='\033[0;31m'
@@ -186,10 +188,7 @@ vault kv put kv/monitoring/config \
     admin_password="admin"
 
 echo -e "${GREEN}Policy setup completed successfully!${NC}"
-echo -e "${YELLOW}Service tokens created and stored in /vault/data/${NC}"
-echo -e "${RED}MLflow Token: $MLFLOW_TOKEN${NC}"
-echo -e "${RED}Jupyter Token: $JUPYTER_TOKEN${NC}"
-echo -e "${RED}Security Token: $SECURITY_TOKEN${NC}"
-echo -e "${RED}Monitoring Token: $MONITORING_TOKEN${NC}"
+echo -e "${YELLOW}Service tokens created and stored in /vault/data/ with mode 600.${NC}"
+echo -e "${YELLOW}Tokens are not printed; read them from their protected files.${NC}"
 
 echo -e "${GREEN}Vault is now configured with least-privilege policies!${NC}"

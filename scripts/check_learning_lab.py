@@ -57,7 +57,10 @@ def main():
     chapters = next(mount for mount in info["Mounts"] if mount["Destination"].endswith("/chapters"))
     assert chapters["RW"] is False
     assert info["HostConfig"]["ReadonlyRootfs"] is True
-    print(f"Learning lab: unauthenticated={denied}, authenticated={allowed}, UID=1000, loopback-only, read-only chapters/root")
+    assert command("exec", "-T", "notebook", "sh", "-c",
+                   "test -w /home/learner/work/notebooks && echo writable") == "writable"
+    print(f"Learning lab: unauthenticated={denied}, authenticated={allowed}, UID=1000, loopback-only, "
+          f"read-only chapters/root, writable notebooks")
 
 
 if __name__ == "__main__":

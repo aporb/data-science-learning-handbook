@@ -6,6 +6,10 @@ RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/requirements-l
     && useradd --create-home --uid 1000 learner \
     && mkdir -p /home/learner/work /etc/jupyter \
     && chown -R learner:learner /home/learner
+# The named volume inherits this directory's ownership on first use. Without it,
+# Docker creates the mountpoint as root and learner cannot save notebooks.
+RUN mkdir -p /home/learner/work/notebooks \
+    && chown learner:learner /home/learner/work/notebooks
 COPY --chmod=0644 docker/jupyter/learning_server_config.py /etc/jupyter/jupyter_server_config.py
 USER learner
 WORKDIR /home/learner/work
