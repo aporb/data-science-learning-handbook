@@ -241,7 +241,10 @@ services:
         ipv4_address: 172.20.0.11
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "vault", "status"]
+      # A new Vault is sealed and uninitialized, which is exit code 2, not a
+      # failure. Treat 0 (unsealed) and 2 (sealed) as healthy so vault-init
+      # can start; any other status is a real error.
+      test: ["CMD-SHELL", "vault status >/dev/null 2>&1; rc=$$?; [ $$rc -eq 0 ] || [ $$rc -eq 2 ]"]
       interval: 30s
       timeout: 10s
       retries: 3
