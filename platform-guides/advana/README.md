@@ -129,10 +129,10 @@ Advana operates on multiple DoD networks:
 | Network | Level | What Lives There |
 |---|---|---|
 | NIPRNET | Unclassified (CUI/FOUO) / IL2 / IL4 | Business operations data; 3,000+ sources |
-| SIPRNET | Secret / IL5 | Classified analytics and force planning data |
-| IL6 / JWICS | Classified / TS-SCI | Higher-classification operational planning |
+| SIPRNET | Secret / IL6 | Classified analytics and force planning data |
+| JWICS | TS/SCI | Higher-classification operational planning |
 
-WDP (Advana) and Jupiter share the same underlying infrastructure stack, accredited at IL2, IL5, IL6, and JWICS. The IL5 and IL6 paths are separate from the older SIPRNET deployment and represent the expanded accreditation that followed the January 2026 restructuring.
+WDP (Advana) and Jupiter share the same underlying infrastructure stack, accredited at IL2, IL4, IL5, and IL6, with JWICS as a separate TS/SCI environment. The IL5 and IL6 paths are separate from the legacy IL4 deployment and represent the expanded accreditation that followed the January 2026 restructuring.
 
 Most financial, logistics, procurement, and personnel analytics work happens on NIPRNET at the CUI or FOUO sensitivity level, which maps to Impact Level 4 in the DoD cloud security framework. IL4 requires U.S.-territory data residency and NIPRNET connectivity — your work environment needs to meet those requirements.
 
@@ -250,15 +250,15 @@ IL5 applies to data that requires stronger protections than IL4 — certain Nati
 
 SIPRNET access is a separate tier entirely. It requires a Secret clearance, and the physical access requirements are stricter. Most DoD data science work happens at NIPRNET/IL4.
 
-As of early 2026, the WDP stack (which includes both Advana and Jupiter tenants) holds accreditation at IL2, IL5, IL6, and JWICS in addition to the legacy IL4/SIPR coverage. This expanded accreditation is a direct outcome of the January 2026 restructuring memo, which called for DoD-wide AI capabilities across all classification levels.
+As of early 2026, the WDP stack (which includes both Advana and Jupiter tenants) holds accreditation at IL2, IL4, IL5, and IL6, and operates a separate JWICS TS/SCI environment. This expanded accreditation is a direct outcome of the January 2026 restructuring memo, which called for DoD-wide AI capabilities across all classification levels.
 
 ```mermaid
 graph TD
     A[Data Source Systems] --> B[Advana Ingestion Layer]
     B --> C{Classification Level?}
     C -->|Unclassified CUI/FOUO| D[NIPRNET - IL2/IL4]
-    C -->|Secret / IL5| E[SIPRNET - IL5]
-    C -->|TS-SCI / IL6| F[JWICS - IL6]
+    C -->|Secret / IL6| E[SIPRNET - IL6]
+    C -->|TS-SCI| F[JWICS - TS/SCI]
     D --> G[Databricks Notebooks]
     D --> H[Qlik Dashboards]
     D --> I[SageMaker]
@@ -326,7 +326,7 @@ graph LR
 
 *Figure: The January 2026 three-way restructuring of Advana. Financial management returns to the Comptroller. The War Data Platform becomes the AI development foundation.*
 
-The implementation timeline runs through 45-day status update intervals, with full operational capability dates not yet publicly confirmed. The 120-day milestone for formalizing WDP requirements falls in May 2026.
+The implementation timeline runs through 45-day status update intervals, with full operational capability dates not publicly confirmed in this review. A 120-day requirement-formalization milestone fell in May 2026. This review found no verified public statement that it was met, so do not treat the milestone as a completed deliverable or a current capability.
 
 CDAO itself was relocated under the Under Secretary of Defense for Research and Engineering (Emil Michael) in August 2025. Michael was given a 120-day clock to recommend a path forward for Advana and Maven Smart System and announced plans to push AI capabilities to all 3 million DoD users across classification levels by December 2025. Whether those targets are met will become clear over the next budget cycle.
 
@@ -411,7 +411,7 @@ Advana does not exist in isolation. Federal data scientists typically encounter 
 | Data ingestion | 3,000+ pre-connected sources | You build the pipelines | Connects to external sources | Navy ERP/logistics systems | Structured integration layer |
 | ML capabilities | Databricks + DataRobot + SageMaker | Native Databricks MLflow | Limited (via SSE) | Limited | AIP AI layer, Gotham |
 | Access mechanism | CAC + DD 2875 + sponsor | CAC + FedRAMP auth | CAC + FedRAMP auth | Navy credentials | Contract-dependent |
-| Classification | IL2/IL4 (NIPRNET), IL5, IL6, JWICS | IL2/IL4, IL5 (SaaS), JWICS expected 2027 | IL2/IL4 FedRAMP | NIPRNET + SIPRNET + JWICS (shared with WDP) | IL4/IL5/IL6, JWICS |
+| Classification | IL2/IL4 (NIPRNet), IL5, IL6, JWICS | IL2/IL4, IL5 (SaaS); no public JWICS date | IL2/IL4 FedRAMP | NIPRNet + SIPRNet + JWICS (shared with WDP) | IL4/IL5/IL6; JWICS by deployment |
 | Institutional stability | In restructuring (2025-26) | Stable | Stable | Stable | Stable (Maven POR candidacy) |
 | Cost model | Program-funded (BAH prime); transitioning to WDP budget lines | Consumption (DBU-based); Carahsoft GSA / JWCC | License-based | Program-funded (inherits WDP infrastructure) | Enterprise contract (Army EA) |
 | Best for | Cross-DoD analytics, audit, readiness | Heavy ML, pipeline work | Executive dashboards, BI | Navy-specific data | Operational AI, ontology-linked data |
@@ -428,6 +428,6 @@ Palantir AIP and Foundry are the platforms to reach for when the data problem is
 
 **The one thing to remember:** Advana is the DoD's single authoritative data aggregation platform for cross-component analytics, but it is in a significant transition period — the War Data Platform restructuring will change how data access and AI applications are built on top of it, and practitioners who understand that transition will make better architecture decisions than those who treat today's platform as permanent.
 
-**What to do Monday morning:** If you have a DoD analytics assignment coming up, submit your DD Form 2875 this week — before the contract starts, before your access needs become urgent. Second, spend an hour in the Advana University materials at `dau.edu` before you touch a notebook; the platform architecture documentation there will save you two weeks of figuring it out by trial and error. Third, pull up the January 9, 2026 Hegseth restructuring memo at `media.defense.gov` and read the WDP requirements section; the 120-day milestones will tell you what the platform will look like by the time your project needs production-ready infrastructure.
+**What to do Monday morning:** If you have a DoD analytics assignment coming up, submit your DD Form 2875 this week — before the contract starts, before your access needs become urgent. Second, spend an hour in the Advana University materials at `dau.edu` before you touch a notebook; the platform architecture documentation there will save you two weeks of figuring it out by trial and error. Third, read the January 9, 2026 restructuring memo at `media.defense.gov` and its WDP requirements section, then confirm current status with your program. Milestones in a memo describe intent at that date. They are not a delivery guarantee.
 
 **What comes next:** The next guide in this series covers Databricks as a standalone Federal analytics environment — how it differs from the Databricks you find inside Advana, what the FedRAMP authorization means for your architecture options, and how to build ML pipelines that can run in both environments without being rewritten from scratch.

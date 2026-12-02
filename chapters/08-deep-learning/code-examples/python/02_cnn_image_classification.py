@@ -8,7 +8,7 @@ Use cases covered:
   3. Dual learning rates: low LR for backbone, high LR for head
   4. Grad-CAM saliency maps for model explainability
   5. Multi-GPU training via Databricks TorchDistributor (annotated)
-  6. Air-gapped model loading: local path patterns for IL5 environments
+  6. Air-gapped model loading: local path patterns for air-gapped environments
 
 Platform targets:
   - Databricks (FedRAMP High, AWS GovCloud, IL5) — primary training platform
@@ -150,7 +150,7 @@ def build_facility_classifier(
 
     Two loading modes:
     1. Standard (internet available): loads from PyTorch Hub cache or downloads
-    2. Air-gapped (IL5 classified network): loads from local path
+    2. Air-gapped (authorized classified network): loads from local path
 
     For air-gapped environments, set pretrained_weights_path to the local path
     where ResNet-50 weights were imported after media transfer.
@@ -593,7 +593,7 @@ if __name__ == "__main__":
     logger.info(f"Dataset: {train_size} train, {val_size} val")
 
     # Build model — local weights path set to None (will use internet if available)
-    # On an air-gapped IL5 network, set this to the transferred .pth file path
+    # On an air-gapped classified network, set this to the transferred .pth file path
     AIRGAPPED_WEIGHTS_PATH = os.environ.get("RESNET50_WEIGHTS_PATH", None)
 
     model = build_facility_classifier(

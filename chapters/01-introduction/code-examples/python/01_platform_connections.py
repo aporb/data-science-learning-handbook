@@ -312,7 +312,7 @@ def qlik_sse_python_scoring_function():
 
 # ============================================================
 # 3. PALANTIR FOUNDRY — Code Workspace / Dataset Access
-#    FedRAMP High | IL4/IL5 | IL6 via Azure Gov Top Secret
+#    FedRAMP High | IL4/IL5 | IL6 via Azure Gov Secret; TS/SCI via Azure Gov Top Secret
 #    Primary use: operational AI, ontology-backed applications
 # ============================================================
 

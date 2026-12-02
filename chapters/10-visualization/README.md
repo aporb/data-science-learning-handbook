@@ -525,7 +525,7 @@ def annotate_for_briefing(ax, title_finding, source, threshold=None,
 | Primary use | Static charts for reports/PDFs | Interactive charts in notebooks | Monitored operational metrics | Self-service BI, exploration | Operational decision apps |
 | Interactivity | None | Full (hover, zoom, filter) | Moderate (filter widgets) | Full (associative) | Full (+ write-back) |
 | Write-back | No | No | No | No | Yes (via Ontology Actions) |
-| Classification level | Depends on runtime | Depends on runtime | Up to IL5 (AWS GovCloud) | NIPR/SIPR on Advana | Up to IL5/IL6 (Azure Gov) |
+| Impact level | Depends on runtime | Depends on runtime | Up to IL5 (AWS GovCloud) | NIPR/SIPR on Advana | Up to IL5/IL6 (Azure Gov) |
 | Audience | Technical, report recipients | Analysts, notebook users | Operations, monitoring | All DoD staff on Advana | Decision-makers + operators |
 | FE skills required | None | None | None | Load Script (basic) | JavaScript (Slate dev) |
 | Data source | Any Python object | Any Python object | Delta tables (SQL warehouse) | QVD / direct query | Foundry Ontology |

@@ -22,10 +22,12 @@ performance {
   raft_multiplier = 1
 }
 
-# ACL Configuration (for production security)
+# ACL Configuration
+# ACLs are disabled for this loopback-only, public/synthetic lab.
+# Enable ACLs and provision tokens before any shared or non-loopback deployment.
 acl = {
-  enabled = true
-  default_policy = "deny"
+  enabled = false
+  default_policy = "allow"
   enable_token_persistence = true
 }
 

@@ -1,13 +1,15 @@
+# Public/synthetic data only. Opt-in legacy reference stack, not an accredited environment.
 services:
   # Jupyter Lab for development
   jupyter:
+    profiles: ["reference"]
     build:
       context: .
       dockerfile: docker/Dockerfile.jupyter
     ports:
-      - "8888:8888"
-      - "8501:8501"  # Streamlit
-      - "8050:8050"  # Dash
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:8501:8501"  # Streamlit
+      - "127.0.0.1:8050:8050"  # Dash
     volumes:
       - ./:/workspace
       - jupyter_data:/home/jovyan/.jupyter
@@ -19,11 +21,12 @@ services:
 
   # MLflow tracking server
   mlflow:
+    profiles: ["reference"]
     build:
       context: .
       dockerfile: docker/Dockerfile.mlflow
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     volumes:
       - mlflow_data:/app/mlruns
       - mlflow_artifacts:/app/mlartifacts
@@ -38,6 +41,7 @@ services:
 
   # PostgreSQL for MLflow backend
   postgres:
+    profiles: ["reference"]
     image: postgres:15-alpine
     environment:
       - POSTGRES_USER=${POSTGRES_USER:-mlflow}
@@ -45,17 +49,14 @@ services:
       - POSTGRES_DB=${POSTGRES_DB:-mlflow}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
     networks:
       - ds-handbook
     restart: unless-stopped
 
   # Redis for caching and message broker
   redis:
+    profiles: ["reference"]
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
@@ -64,12 +65,13 @@ services:
 
   # Nginx reverse proxy
   nginx:
+    profiles: ["reference"]
     build:
       context: .
       dockerfile: docker/Dockerfile.nginx
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
     volumes:
       - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./docker/nginx/ssl:/etc/nginx/ssl:ro
@@ -82,9 +84,10 @@ services:
 
   # Prometheus for monitoring
   prometheus:
+    profiles: ["reference"]
     image: prom/prometheus:latest
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     volumes:
       - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
@@ -101,9 +104,10 @@ services:
 
   # Grafana for visualization
   grafana:
+    profiles: ["reference"]
     image: grafana/grafana:latest
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       - grafana_data:/var/lib/grafana
       - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
@@ -118,6 +122,7 @@ services:
 
   # Security scanner service
   security-scanner:
+    profiles: ["reference"]
     build:
       context: .
       dockerfile: docker/Dockerfile.security
@@ -132,9 +137,10 @@ services:
 
   # Documentation server
   docs:
+    profiles: ["reference"]
     image: nginx:alpine
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     volumes:
       - ./docs:/usr/share/nginx/html:ro
       - ./docker/nginx/docs.conf:/etc/nginx/conf.d/default.conf:ro
@@ -144,11 +150,12 @@ services:
 
   # CAC/PIV Authentication Service
   cac-auth:
+    profiles: ["reference"]
     build:
       context: .
       dockerfile: docker/Dockerfile.cac-auth
     ports:
-      - "8001:8000"
+      - "127.0.0.1:8001:8000"
     volumes:
       - ./security-compliance/auth:/app/auth
       - ./docker/cac-auth/config:/app/config
@@ -168,7 +175,7 @@ services:
       - vault
     networks:
       ds-handbook:
-        ipv4_address: 172.20.0.15
+        ipv4_address: 172.28.0.15
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
@@ -179,17 +186,18 @@ services:
 
   # Consul for Vault HA backend
   consul:
+    profiles: ["reference"]
     image: hashicorp/consul:1.16.1
     ports:
-      - "8500:8500"
-      - "8600:8600/udp"
+      - "127.0.0.1:8500:8500"
+      - "127.0.0.1:8600:8600/udp"
     volumes:
       - consul_data:/consul/data
       - ./docker/vault/consul.hcl:/consul/config/consul.hcl:ro
     command: consul agent -config-file=/consul/config/consul.hcl
     networks:
       ds-handbook:
-        ipv4_address: 172.20.0.10
+        ipv4_address: 172.28.0.10
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "consul", "members"]
@@ -199,21 +207,22 @@ services:
 
   # HashiCorp Vault for credential management
   vault:
+    profiles: ["reference"]
     build:
       context: .
       dockerfile: docker/Dockerfile.vault
     ports:
-      - "8200:8200"
-      - "8201:8201"
+      - "127.0.0.1:8200:8200"
     volumes:
       - vault_data:/vault/data
       - vault_logs:/vault/logs
       - vault_tls:/vault/tls
       - ./docker/vault/scripts:/vault/scripts:ro
     environment:
-      - VAULT_ADDR=https://0.0.0.0:8200
+      - VAULT_ADDR=https://vault:8200
+      - VAULT_CACERT=/vault/tls/ca.crt
+      - VAULT_SKIP_VERIFY=false
       - VAULT_API_ADDR=https://vault:8200
-      - VAULT_CLUSTER_ADDR=https://vault:8201
       - VAULT_UI=true
       - VAULT_LOG_LEVEL=info
       - VAULT_LOG_FORMAT=json
@@ -223,10 +232,13 @@ services:
         condition: service_healthy
     networks:
       ds-handbook:
-        ipv4_address: 172.20.0.11
+        ipv4_address: 172.28.0.11
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "vault", "status"]
+      # A new Vault is sealed and uninitialized, which is exit code 2, not a
+      # failure. Treat 0 (unsealed) and 2 (sealed) as healthy so vault-init
+      # can start; any other status is a real error.
+      test: ["CMD-SHELL", "vault status >/dev/null 2>&1; rc=$$?; [ $$rc -eq 0 ] || [ $$rc -eq 2 ]"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -236,15 +248,18 @@ services:
 
   # Vault initialization service (runs once)
   vault-init:
+    profiles: ["reference"]
     build:
       context: .
       dockerfile: docker/Dockerfile.vault
     volumes:
       - vault_data:/vault/data
+      - vault_tls:/vault/tls:ro
       - ./docker/vault/scripts:/vault/scripts:ro
     environment:
       - VAULT_ADDR=https://vault:8200
-      - VAULT_SKIP_VERIFY=true
+      - VAULT_SKIP_VERIFY=false
+      - VAULT_CACERT=/vault/tls/ca.crt
     depends_on:
       vault:
         condition: service_healthy
@@ -273,4 +288,4 @@ networks:
     driver: bridge
     ipam:
       config:
-        - subnet: 172.20.0.0/16
+        - subnet: 172.28.0.0/16
