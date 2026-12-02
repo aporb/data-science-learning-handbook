@@ -50,8 +50,8 @@ graph TD
     B -->|Public| C[Any network, any tool]
     B -->|CUI / FOUO| D[NIPRNET systems\nAdvana, Jupiter NIPR]
     B -->|PII / PHI| E[Authorized PII systems\nDD2875 + data use agreement]
-    B -->|Secret| F[SIPRNET\nAdvana SIPR, Palantir IL5]
-    B -->|TS/SCI| G[JWICS\nJupiter JWICS, Palantir IL6]
+    B -->|Secret| F[SIPRNET\nAdvana SIPR, Palantir IL6]
+    B -->|TS/SCI| G[JWICS\nJupiter JWICS, Palantir TS/SCI]
     D --> H{Do you have\na CAC?}
     E --> H
     H -->|Yes + need-to-know| I[Submit DD2875\nRequest access]
@@ -454,7 +454,7 @@ This is not a fast process. But it is the process. Every shortcut in week one co
 |---|---|---|---|---|---|
 | Data catalog | Collibra | Collibra | Unity Catalog | Ontology | Limited |
 | Discovery interface | Web UI | Web UI + iQuery | UI + SQL | Object Explorer | N/A |
-| Classification levels | IL4 (NIPR), IL5 (SIPR) | NIPR, SIPR, JWICS | IL4, IL5 (GovCloud) | IL4, IL5, IL6 | IL4 |
+| Classification levels | IL4/IL5 (NIPRNet), IL6 (SIPRNet) | NIPR, SIPR, JWICS | IL4, IL5 (GovCloud) | IL4, IL5, IL6 | IL4 |
 | PII/PHI approved | Yes | Yes | Yes (with controls) | Yes | Limited |
 | API access | CAC-authenticated | CAC-authenticated | SDK / REST API | REST + OSDK | N/A |
 | Bulk data export | Via Databricks | Via Databricks | Delta Lake / Delta Sharing | Pipeline Builder | QVD files |

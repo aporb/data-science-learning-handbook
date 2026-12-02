@@ -6,7 +6,7 @@ Getting into Palantir Foundry the first time is where most practitioners run int
 
 This guide covers three things: how Foundry's authentication architecture works in federal deployments, the specific integration patterns for CAC and PIV certificates, and the token management workflows that practitioners who write automation code need to understand. The Databricks guide in this handbook covers similar ground for that platform. Foundry's model is different in ways that matter.
 
-Foundry received FedRAMP High authorization in December 2024 for the full Palantir Federal Cloud Service (PFCS) product suite. IL4 and IL5 access runs on Microsoft Azure Government and Azure Government Secret. IL6 access runs on Azure Government Top Secret via the Palantir/Microsoft partnership announced in August 2024. Each impact level has a distinct authentication configuration. This guide addresses the most common federal deployment: FedRAMP High and IL4/IL5 on Azure Government.
+Foundry received FedRAMP High authorization in December 2024 for the full Palantir Federal Cloud Service (PFCS) product suite. IL4 and IL5 access runs on Microsoft Azure Government. IL6 (up to Secret) access runs on Azure Government Secret, and Top Secret/SCI access runs on Azure Government Top Secret via the Palantir/Microsoft partnership announced in August 2024. Each environment has a distinct authentication configuration. This guide addresses the most common federal deployment: FedRAMP High and IL4/IL5 on Azure Government.
 
 ---
 
@@ -220,12 +220,12 @@ il4_config = PlatformConfig(
 )
 ```
 
-### IL5 Access (Azure Government Secret)
+### IL5 Access (Azure Government)
 
-IL5 covers controlled unclassified information with higher sensitivity. Access is from NIPRNet with additional controls; some programs route IL5 through SIPRNet.
+IL5 covers controlled unclassified information with higher sensitivity. It is unclassified and is accessed from NIPRNet with additional controls. A SIPRNet path is for Secret data, not IL5.
 
 ```python
-# IL5 configuration — Azure Government Secret
+# IL5 configuration — Azure Government
 il5_config = PlatformConfig(
     platform_name="palantir_foundry",
     base_url="https://yourstack-il5.palantirfoundry.com",  # different URL for IL5

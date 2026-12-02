@@ -579,7 +579,7 @@ TOOL MATRIX:
   ├── Use when: audience can access the Databricks workspace
   ├── Use when: data lives in Delta tables on Unity Catalog
   ├── Audience: analysts, program office staff with workspace access
-  ├── Classification: up to IL5 (AWS GovCloud DoD workspace)
+  ├── Impact level: up to IL5 (AWS GovCloud DoD workspace)
   ├── Requires: SQL warehouse endpoint (serverless or pro tier)
   └── NOT for: write-back, end users outside the Databricks workspace
 
@@ -597,7 +597,7 @@ TOOL MATRIX:
   ├── Use when: the workflow involves decisions that modify records
   ├── Use when: the Foundry Ontology already models the operational domain
   ├── Audience: operators, supervisors, logistics officers
-  ├── Classification: up to IL5/IL6 depending on deployment environment
+  ├── Impact level: up to IL5/IL6 depending on deployment environment
   ├── Requires: JavaScript developer for UI; data scientist for backing data
   └── NOT for: read-only reporting, audiences without Foundry access
 

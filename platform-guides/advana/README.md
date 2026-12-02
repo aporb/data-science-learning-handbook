@@ -129,10 +129,10 @@ Advana operates on multiple DoD networks:
 | Network | Level | What Lives There |
 |---|---|---|
 | NIPRNET | Unclassified (CUI/FOUO) / IL2 / IL4 | Business operations data; 3,000+ sources |
-| SIPRNET | Secret / IL5 | Classified analytics and force planning data |
-| IL6 / JWICS | Classified / TS-SCI | Higher-classification operational planning |
+| SIPRNET | Secret / IL6 | Classified analytics and force planning data |
+| JWICS | TS/SCI | Higher-classification operational planning |
 
-WDP (Advana) and Jupiter share the same underlying infrastructure stack, accredited at IL2, IL5, IL6, and JWICS. The IL5 and IL6 paths are separate from the older SIPRNET deployment and represent the expanded accreditation that followed the January 2026 restructuring.
+WDP (Advana) and Jupiter share the same underlying infrastructure stack, accredited at IL2, IL4, IL5, and IL6, with JWICS as a separate TS/SCI environment. The IL5 and IL6 paths are separate from the legacy IL4 deployment and represent the expanded accreditation that followed the January 2026 restructuring.
 
 Most financial, logistics, procurement, and personnel analytics work happens on NIPRNET at the CUI or FOUO sensitivity level, which maps to Impact Level 4 in the DoD cloud security framework. IL4 requires U.S.-territory data residency and NIPRNET connectivity — your work environment needs to meet those requirements.
 
@@ -250,15 +250,15 @@ IL5 applies to data that requires stronger protections than IL4 — certain Nati
 
 SIPRNET access is a separate tier entirely. It requires a Secret clearance, and the physical access requirements are stricter. Most DoD data science work happens at NIPRNET/IL4.
 
-As of early 2026, the WDP stack (which includes both Advana and Jupiter tenants) holds accreditation at IL2, IL5, IL6, and JWICS in addition to the legacy IL4/SIPR coverage. This expanded accreditation is a direct outcome of the January 2026 restructuring memo, which called for DoD-wide AI capabilities across all classification levels.
+As of early 2026, the WDP stack (which includes both Advana and Jupiter tenants) holds accreditation at IL2, IL4, IL5, and IL6, and operates a separate JWICS TS/SCI environment. This expanded accreditation is a direct outcome of the January 2026 restructuring memo, which called for DoD-wide AI capabilities across all classification levels.
 
 ```mermaid
 graph TD
     A[Data Source Systems] --> B[Advana Ingestion Layer]
     B --> C{Classification Level?}
     C -->|Unclassified CUI/FOUO| D[NIPRNET - IL2/IL4]
-    C -->|Secret / IL5| E[SIPRNET - IL5]
-    C -->|TS-SCI / IL6| F[JWICS - IL6]
+    C -->|Secret / IL6| E[SIPRNET - IL6]
+    C -->|TS-SCI| F[JWICS - TS/SCI]
     D --> G[Databricks Notebooks]
     D --> H[Qlik Dashboards]
     D --> I[SageMaker]
@@ -411,7 +411,7 @@ Advana does not exist in isolation. Federal data scientists typically encounter 
 | Data ingestion | 3,000+ pre-connected sources | You build the pipelines | Connects to external sources | Navy ERP/logistics systems | Structured integration layer |
 | ML capabilities | Databricks + DataRobot + SageMaker | Native Databricks MLflow | Limited (via SSE) | Limited | AIP AI layer, Gotham |
 | Access mechanism | CAC + DD 2875 + sponsor | CAC + FedRAMP auth | CAC + FedRAMP auth | Navy credentials | Contract-dependent |
-| Classification | IL2/IL4 (NIPRNET), IL5, IL6, JWICS | IL2/IL4, IL5 (SaaS), JWICS expected 2027 | IL2/IL4 FedRAMP | NIPRNET + SIPRNET + JWICS (shared with WDP) | IL4/IL5/IL6, JWICS |
+| Classification | IL2/IL4 (NIPRNet), IL5, IL6, JWICS | IL2/IL4, IL5 (SaaS); no public JWICS date | IL2/IL4 FedRAMP | NIPRNet + SIPRNet + JWICS (shared with WDP) | IL4/IL5/IL6; JWICS by deployment |
 | Institutional stability | In restructuring (2025-26) | Stable | Stable | Stable | Stable (Maven POR candidacy) |
 | Cost model | Program-funded (BAH prime); transitioning to WDP budget lines | Consumption (DBU-based); Carahsoft GSA / JWCC | License-based | Program-funded (inherits WDP infrastructure) | Enterprise contract (Army EA) |
 | Best for | Cross-DoD analytics, audit, readiness | Heavy ML, pipeline work | Executive dashboards, BI | Navy-specific data | Operational AI, ontology-linked data |

@@ -23,7 +23,7 @@ By the end of this chapter you will be able to:
 - Use transformer architectures for NLP tasks on government document corpora: contract language classification, logistics narrative parsing
 - Build LSTM-based sequence models for government time series: maintenance forecasting, personnel trends, budget execution
 - Fine-tune pre-trained models (YOLO, BERT, ViT) on domain-specific government datasets using transfer learning
-- Import and deploy pre-trained models into air-gapped IL5 environments following DoD media transfer procedures
+- Import and deploy pre-trained models into air-gapped classified environments following DoD media transfer procedures
 - Run GPU-accelerated training on Databricks Mosaic AI with A10g instances and manage GPU costs on federal platforms
 - Deploy models in Palantir Foundry's AIP-integrated pipeline for operational decision support
 - Log experiments, compare architectures, and version models with MLflow 3.0

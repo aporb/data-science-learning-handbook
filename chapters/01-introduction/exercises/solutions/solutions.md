@@ -41,7 +41,7 @@ The requirements point directly to Databricks:
 
 This scenario has three signals that point to Palantir, not the other platforms:
 1. Natural language questions answered by grounded AI: this is AIP's core function — LLM interaction through the Ontology, connected to real operational data, preventing hallucinations
-2. Secret-level data: Palantir deploys on Azure Government Top Secret (equivalent to DoD IL6) via its Microsoft partnership — the only platform in this handbook that handles classified data at that level
+2. Secret-level data: Palantir supports Secret (IL6) deployments on Azure Government Secret and Top Secret/SCI deployments on Azure Government Top Secret via its Microsoft partnership. Confirm the exact environment and authorization.
 3. The output is an operational tool, not a report — users take actions, not just read charts. Foundry's Workshop + Actions pattern is built for this; Qlik and Databricks are not
 
 **IL/FedRAMP requirement:** IL6/Secret (SIPRNET minimum, or classified network based on specific data); Palantir's Azure Government Secret deployment covers this

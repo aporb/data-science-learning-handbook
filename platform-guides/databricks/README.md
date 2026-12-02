@@ -442,8 +442,8 @@ There is a persistent question in government data science programs: Databricks o
 |---|---|---|---|---|---|
 | Primary use case | Data engineering, ML, AI | Operational decisions, ontology modeling | DoD enterprise analytics | BI visualization | Navy data environment |
 | FedRAMP High | Yes (AWS + Azure Gov) | Yes | Hosted on Databricks | Yes | DoD network |
-| IL5 | Yes | Yes | Via Databricks | No | DoD classified up to IL6 |
-| Classified (IL6+) | No | Yes | No | No | Yes |
+| IL5 | Yes | Yes | Via Databricks | No | Yes (by deployment) |
+| Classified (IL6, up to Secret) | No | Yes | No | No | Yes |
 | Open source foundation | Yes (Spark, Delta, MLflow) | No (proprietary) | Databricks underneath | No | Mixed |
 | ML training | Native, strong | Limited | Via Databricks | No | Limited |
 | Operator-facing UX | Notebooks, dashboards | Purpose-built apps | Purpose-built | Strong | Limited |

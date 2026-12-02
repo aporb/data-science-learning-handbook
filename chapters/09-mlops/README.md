@@ -391,7 +391,7 @@ In Palantir Foundry, all four of these are handled at the platform level: datase
 
 ### Cross-Domain Deployment: "Code Low, Deploy High"
 
-On DoD programs that span classification levels, the deployment pipeline has an additional dimension: promoting code and models from lower classification environments (IL2/IL4) to higher ones (IL5, IL6, JWICS). The DoD Enterprise DevSecOps Reference Design (September 2022) formalizes this as the "code low, deploy high" pattern.
+On DoD programs that span classification levels, the deployment pipeline has an additional dimension: promoting code and models from lower impact levels (IL2/IL4/IL5) to classified environments (IL6, JWICS). The DoD Enterprise DevSecOps Reference Design (September 2022) formalizes this as the "code low, deploy high" pattern.
 
 For ML pipelines, this means your training, testing, and validation happen at IL2 or IL4 where iteration is fast. The CI/CD pipeline then promotes validated artifacts to the higher-classification environment through an approved cross-domain transfer mechanism. The model runs against classified data at deployment time, not during development.
 
@@ -449,7 +449,7 @@ How the five federal platforms handle the core MLOps concerns:
 | Drift monitoring | Mosaic AI inference tables + evidently | Build lineage + custom monitoring | No native capability | Dependent on platform | |
 | Audit trail | Unity Catalog lineage | Full build/transform lineage | Limited | Limited | Both Databricks and Palantir strong here |
 | CI/CD integration | GitHub Actions + Databricks SDK | Code Repositories (Git-backed) | N/A | N/A | Both support pull-request-driven deployment |
-| ATO support | FedRAMP High (Feb 2025), IL5 | FedRAMP High (Dec 2024), IL5, IL6 | FedRAMP Moderate | Internal DoN | Palantir supports classified (IL6) environments |
+| ATO support | FedRAMP High (Feb 2025), IL5 | FedRAMP High (Dec 2024), IL5, IL6 | FedRAMP Moderate | Internal DoN | Palantir supports Secret (IL6) environments |
 
 Qlik and Navy Jupiter appear in this table with limited MLOps capability for a reason: they are not ML platforms. Qlik is a BI and analytics tool — it surfaces model outputs built elsewhere, but it does not train, register, or monitor models. Navy Jupiter is a data environment layer; the ML workloads running on it depend on the underlying compute and platform tools the program has provisioned.
 

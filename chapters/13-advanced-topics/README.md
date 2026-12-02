@@ -373,7 +373,7 @@ Qlik and Navy Jupiter are not serious contenders for GenAI workloads in 2026. Th
 Before your team builds its first production LLM system on a federal program, answer these questions. If you cannot answer any of them, stop and find the answer before writing code.
 
 **Authorization**
-- What is the classification level of your data? (CUI, IL4, IL5, IL6)
+- What is the data category and impact level? (CUI, IL4, IL5, IL6)
 - What LLM endpoints are approved in your environment's System Security Plan?
 - Who is the ISSO and have they been briefed on your AI component?
 

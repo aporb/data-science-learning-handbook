@@ -205,7 +205,7 @@ Classification: **Secret (or at minimum CUI pending review)**
 
 The SIPR label means this data is processed on SIPRNET and requires at minimum a Secret clearance to access. Operational readiness flags and equipment status on naval vessels can reveal mission capability — this is precisely the type of data that classification protects.
 
-Authorized processing environments: Advana SIPR, Palantir Foundry at IL5 (Azure Government Secret), or other SIPR-authorized enclaves. Cannot touch NIPR systems, commercial cloud, or personal equipment under any circumstances.
+Authorized processing environments: Advana SIPR, Palantir Foundry at IL6 (Azure Government Secret), or other SIPR-authorized enclaves. Cannot touch NIPR systems, commercial cloud, or personal equipment under any circumstances.
 
 Access request: SIPR access requires a current Secret clearance (at minimum), a SIPR account provisioned by your sponsor, and a DD 2875 for the specific system. The data steward will likely require a formal data sharing agreement and command sponsorship.
 

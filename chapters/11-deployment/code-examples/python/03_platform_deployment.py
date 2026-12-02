@@ -13,7 +13,7 @@ Each section is self-contained. Sections with platform-specific imports
 gracefully degrade to descriptive output if the SDK is not installed.
 
 Platform targets: Databricks (FedRAMP High/IL5), Palantir Foundry (FedRAMP High/IL5),
-                  Qlik (FedRAMP Moderate/IL4), Advana/Jupiter (IL2-IL5 by classification)
+                  Qlik (FedRAMP Moderate/IL4), Advana/Jupiter (IL2-IL5 by impact level)
 """
 
 import json

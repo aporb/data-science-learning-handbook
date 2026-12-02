@@ -245,7 +245,7 @@ For local development (when permitted by your program), install:
 | Primary use | DoD enterprise analytics, AI development | DON-specific analytics + ML | Data engineering, ML, AI | BI, dashboards, analytics | Operational AI, ontology-based integration |
 | Managed by | CDAO | DON CIO/CDO | Commercial (deployed on GovCloud) | Commercial (deployed on AWS GovCloud) | Commercial (deployed on Azure/AWS Gov) |
 | User scale | 100,000+ | 4,000+ | 80% of federal executive depts | Federal civilian + DoD | DoD + civilian agencies |
-| Networks | NIPR, SIPR, IL5, IL6, JWICS | NIPR, SIPR, JWICS (shared stack with WDP) | IL2-IL5 (SaaS), JWICS expected 2027 | IL2-IL4 | IL2-IL6, JWICS (Azure Gov Top Secret) |
+| Networks | NIPRNet, SIPRNet, JWICS; IL5/IL6 by deployment | NIPRNet, SIPRNet, JWICS (shared stack with WDP) | IL2-IL5 (SaaS); no public JWICS date | IL2-IL4 | IL2-IL6; Azure Gov Secret/Top Secret by deployment |
 | PII/PHI | Yes | Yes (explicit approval) | With IL5 controls | With data governance | With ATO |
 | Key tools | Qlik, Databricks, MLflow, Collibra | iQuery, Qlik, Databricks, Collibra, Tableau | Spark, MLflow, Unity Catalog, Mosaic AI | QIX Engine, Predict, SSE, Answers | Ontology, AIP Logic, Agent Studio, Workshop |
 | ML capability | Via Databricks/DataRobot | Via Databricks | Native (full MLOps) | No-code via Qlik Predict | Full (models + LLM agents) |
