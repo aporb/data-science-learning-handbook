@@ -1,19 +1,10 @@
 # HashiCorp Vault Configuration
-# High-Availability Configuration for Data Science Learning Handbook
+# Single-node lab configuration for the Data Science Learning Handbook
 
-# Storage backend - Consul for HA
+# Storage backend - Consul for the single-node lab
 storage "consul" {
   address = "consul:8500"
   path    = "vault/"
-  ha_enabled = "true"
-}
-
-# HA Configuration
-ha_storage "consul" {
-  address = "consul:8500"
-  path    = "vault/"
-  cluster_addr = "https://vault:8201"
-  redirect_addr = "https://vault:8200"
 }
 
 # API listener
@@ -24,15 +15,6 @@ listener "tcp" {
   tls_min_version = "tls12"
   tls_cipher_suites = "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
   tls_prefer_server_cipher_suites = "true"
-}
-
-# Cluster listener for HA
-listener "tcp" {
-  address         = "0.0.0.0:8201"
-  cluster_address = "0.0.0.0:8201"
-  tls_cert_file   = "/vault/tls/vault.crt"
-  tls_key_file    = "/vault/tls/vault.key"
-  tls_min_version = "tls12"
 }
 
 # Disable mlock for containerized environments
@@ -52,12 +34,12 @@ default_lease_ttl = "768h"
 max_lease_ttl = "8760h"
 
 # Performance settings
-cluster_name = "data-science-vault-cluster"
+cluster_name = "data-science-vault-lab"
 cache_size = "32000"
 
 # Security headers
 raw_storage_endpoint = false
-disable_clustering = false
+disable_clustering = true
 
 # Logging
 log_level = "Info"
@@ -81,6 +63,5 @@ telemetry {
 # Plugin directory
 plugin_directory = "/vault/plugins"
 
-# API timeout
+# API address
 api_addr = "https://vault:8200"
-cluster_addr = "https://vault:8201"

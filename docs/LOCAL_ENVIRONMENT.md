@@ -77,8 +77,16 @@ Do not start all reference services merely to run a chapter example.
 If you study a particular service, select it explicitly after reviewing its Dockerfile, mounts, dependencies, and configuration.
 The CAC service is a simulator. It does not establish a real clearance or identity assurance.
 
-The Vault example requires provisioned TLS material and a trusted CA at `/vault/tls/ca.crt`.
-The certificate must cover the `vault` service hostname. Certificate verification stays enabled.
+The Vault image generates a lab-only self-signed CA and server certificate at build time.
+The certificate covers the `vault` service hostname, and certificate verification stays enabled.
+Replace this material with a trusted CA before any real deployment.
+The `vault_tls` named volume copies the files on first creation, so recreate the volume after changing them:
+
+```bash
+docker compose --profile reference down
+docker volume rm <project>_vault_tls
+```
+
 Bootstrap keys and the root token must remain in protected files, not terminal logs.
 The example is not a production Vault bootstrap or recovery design.
 
